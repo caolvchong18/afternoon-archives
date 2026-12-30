@@ -111,7 +111,7 @@ const loader=document.querySelector('#loader')
 let progress=0,total=files.reduce((s,f)=>s+f[2],0)
 async function loadAsset([id,path,n],i=0){
  try{
- const r=await fetch(path+'?v=6.0')
+ const r=await fetch(path+'?v=6.1')
  if(!r.ok)throw Error(r.status)
  let buf=await r.arrayBuffer()
  if(buf.byteLength!==n)throw Error('short')
@@ -127,6 +127,6 @@ async function loadAsset([id,path,n],i=0){
 const queue=[...files].sort((a,b)=>b[2]-a[2])
 const failed=()=>{loader.style.pointerEvents='auto';loader.innerHTML='<button onclick="location.reload()">加载中断，点此重试</button>'}
 Promise.all(Array.from({length:6},async()=>{while(queue.length)await loadAsset(queue.shift())})).then(()=>{
-let s=document.createElement('script');s.onerror=failed;s.src='studio.js?v=6.0';document.body.appendChild(s)
+let s=document.createElement('script');s.onerror=failed;s.src='studio.js?v=6.1';document.body.appendChild(s)
 }).catch(failed)
 </script></body></html>
